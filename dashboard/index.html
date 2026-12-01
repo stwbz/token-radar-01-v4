@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — implied value of 238 pre-token protocols</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="head">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="sub">Implied launch value &times; token odds for 238 protocols with no token yet &mdash; and whether farming one beats a Treasury bill.</p>
+  </div>
+  <div class="head-meta"><span id="asof"></span><span id="nrows"></span></div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+
+<section class="strip" id="sens" aria-label="Sensitivity"></section>
+
+<section class="method" aria-label="How the value is computed">
+  <h2>How the value is computed</h2>
+  <p>Implied value = TVL &times; a multiple &times; the odds a token ever appears. The multiple is a Huber-robust ridge on log TVL, category, age &times; log TVL and a vintage term (95 peers; LOO &times;2.58, WF &times;2.35). Odds are a logistic shrunk 85% to the 55% base rate (Brier 0.203 / 0.220), calibrated for a 6&ndash;12 month horizon. A farm passes only if net beats a T-bill and clears $25/hour, after $78 gas, 7 h 30 min.</p>
+</section>
+
+<section class="panel" aria-label="Protocol accounting">
+  <h2>Protocol accounting &mdash; all 758 in the snapshot, each in exactly one group</h2>
+  <div class="acct-grid" id="acct"></div>
+</section>
+
+<section class="panel" aria-label="Out-of-sample evidence">
+  <h2>Out-of-sample evidence &mdash; every term tested held-out twice</h2>
+  <div class="two">
+    <div>
+      <h3>Value: geometric miss on 95 priced peers (lower is better)</h3>
+      <table class="mini" id="ablVal"></table>
+      <p class="note">Vintage is kept for walk-forward stability and the old cohort; raw age is not kept (&times;2.98 / &times;9.74).</p>
+    </div>
+    <div>
+      <h3>Odds: Brier score on 645 peer-years (lower is better)</h3>
+      <table class="mini" id="ablOdds"></table>
+      <p class="note">Shrinkage carries walk-forward below base (0.231 without it); raw age alone scores 0.255.</p>
+    </div>
+  </div>
+  <p class="stats" id="valStats"></p>
+</section>
+
+<section class="board-wrap" aria-label="The board">
+  <div class="board-head">
+    <div class="tabs" role="tablist" aria-label="Board view">
+      <button data-tab="board" class="on">Board</button>
+      <button data-tab="peers">Live peers (95)</button>
+    </div>
+    <div class="toolbar">
+      <div class="modes" role="group" aria-label="Column set">
+        <button data-mode="implied" class="on">Implied value</button>
+        <button data-mode="odds">Token odds</button>
+        <button data-mode="econ">Farm economics</button>
+      </div>
+      <div class="verdicts" role="group" aria-label="Verdict filter" id="verdicts"></div>
+      <select id="cat" aria-label="Category filter"></select>
+      <input id="q" type="search" placeholder="Filter by name, category, chain&hellip;" aria-label="Filter">
+      <button id="csv" type="button">CSV</button>
+    </div>
+  </div>
+  <div class="scenario" id="scenario" aria-label="Scenario"></div>
+  <div class="pinstrip" id="pinstrip" hidden></div>
+  <div class="table-scroll"><table class="board" id="board"></table></div>
+  <p class="count" id="count"></p>
+</section>
+
+<section class="panel" id="nearSection" aria-label="Closest to Farm">
+  <h2>Closest to Farm &mdash; the five nearest misses</h2>
+  <table class="mini" id="near"></table>
+  <p class="note">No plan size clears the bar at a 7% drop: the T-bill drag outruns a 7% airdrop, so the lever is a bigger drop, not a bigger position.</p>
+</section>
+
+<footer>
+  <p>Snapshot 2026-11-14 &middot; 758 protocols &middot; model fitted on this snapshot only &middot; no names are hard-coded: every number follows from TVL, growth, category and how long a protocol has run with no token.</p>
+</footer>
+
+<aside id="drawer" class="drawer" aria-label="Protocol detail" hidden>
+  <button id="drawerX" type="button" aria-label="Close detail">&times;</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<script src="zz-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
